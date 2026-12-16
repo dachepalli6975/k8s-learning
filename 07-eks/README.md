@@ -11,7 +11,7 @@ Plan one 3–4 hour session and **delete everything at the end**. Section 6 cove
 > Keep your $10 budget alert in place either way.
 
 ## 1. Open AWS CloudShell
-Console → the **CloudShell** icon (`>_`, top bar) in **us-east-1**. It's a free Linux terminal that's already
+Console → the **CloudShell** icon (`>_`, top bar) in **us-east-2**. It's a free Linux terminal that's already
 signed in as you, so there are no access keys to create or store on your PC.
 ```bash
 aws sts get-caller-identity
@@ -30,7 +30,7 @@ CloudShell's home folder survives between sessions, but `/usr/local/bin` doesn't
 
 ## 3. Create the cluster (15–20 minutes)
 ```bash
-eksctl create cluster --name lab --region us-east-1 --nodes 2 --node-type t3.medium
+eksctl create cluster --name lab --region us-east-2 --nodes 2 --node-type t3.medium
 ```
 While you wait, open **CloudFormation** in the console. eksctl builds everything as two stacks
 (the VPC and control plane, then the node group). This is infrastructure as code. The Terraform `aws_eks_cluster` module is the other common way to do it.
@@ -70,9 +70,9 @@ Delete the LoadBalancer Service **first**. Otherwise the AWS load balancer can b
 ```bash
 kubectl delete svc web
 sleep 60
-eksctl delete cluster --name lab --region us-east-1 --wait
+eksctl delete cluster --name lab --region us-east-2 --wait
 ```
-Then check the console. Every one of these should be empty (in us-east-1):
+Then check the console. Every one of these should be empty (in us-east-2):
 - [ ] **EKS → Clusters**
 - [ ] **EC2 → Instances** (only your stopped `k8s-lab` server should remain)
 - [ ] **EC2 → Load Balancers**

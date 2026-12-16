@@ -21,15 +21,19 @@ curl.exe https://checkip.amazonaws.com
 Write it down. You'll enter it as `<that-ip>/32`.
 
 ## 2. Open CloudShell and install Terraform
-Console → the **CloudShell** icon `>_` in the top bar. Check that the region shows **N. Virginia**.
+Console → the **CloudShell** icon `>_` in the top bar. The tab should say **us-east-2**, the lab region.
+Terraform goes into `~/bin`, inside your home folder, because CloudShell keeps your **home folder** between sessions
+but wipes programs installed anywhere else. You only do this once.
 ```bash
-sudo dnf install -y dnf-plugins-core
-sudo dnf config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
-sudo dnf install -y terraform
+mkdir -p ~/bin && cd /tmp
+VER=$(curl -s https://checkpoint-api.hashicorp.com/v1/check/terraform | jq -r .current_version)
+curl -sLO https://releases.hashicorp.com/terraform/${VER}/terraform_${VER}_linux_amd64.zip
+unzip -o terraform_${VER}_linux_amd64.zip -d ~/bin && rm terraform_${VER}_linux_amd64.zip
+grep -q 'HOME/bin' ~/.bashrc || echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
+grep -q 'AWS_REGION' ~/.bashrc || echo 'export AWS_REGION=us-east-2' >> ~/.bashrc
+source ~/.bashrc
 terraform version
 ```
-CloudShell keeps your **home folder** between sessions, but not installed programs.
-Re-run these 3 install lines whenever `terraform` says "command not found".
 
 ## 3. Get the code and your public key into CloudShell
 Clone this repo (it's public, so no login is needed):

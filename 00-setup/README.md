@@ -6,7 +6,9 @@ Go to aws.amazon.com → **Create an AWS account**. Use a new email address, bec
   finishing starter tasks such as launching an EC2 instance and setting up a budget. The free plan lasts
   6 months or until the credits run out. Check *Billing → Free Tier / Credits* in the console for the exact terms.
 - Turn on **MFA** for the root user right away: click your account name (top right) → Security credentials → Assign MFA.
-- Pick a region and stick with it. These labs use **US East (N. Virginia) us-east-1**.
+- Pick a region and stick with it. These labs use **US East (Ohio) us-east-2**.
+  (Some new free-plan accounts have a Service Control Policy that blocks us-east-1, so the labs use us-east-2.
+  If `terraform plan` says "explicit deny in a service control policy", that's the cause.)
 
 ## 2. Set a budget alert (do this before anything else)
 Console → **Billing and Cost Management → Budgets → Create budget → Use a template**:

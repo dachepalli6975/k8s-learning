@@ -20,9 +20,10 @@ provider "aws" {
 
 # ---------- Inputs ----------
 variable "region" {
+  # us-east-2 (Ohio): some free-plan accounts have an SCP (guardrail) that blocks us-east-1
   description = "AWS region"
   type        = string
-  default     = "us-east-1"
+  default     = "us-east-2"
 }
 
 variable "instance_type" {
