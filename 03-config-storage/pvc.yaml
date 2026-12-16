@@ -1,0 +1,30 @@
+# A PersistentVolumeClaim asks for storage. The default StorageClass creates the volume for you.
+# (k3s: "local-path", a folder on the node. EKS: "gp2"/"gp3", a real EBS disk.)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+# This pod appends a timestamp to a file on the volume every 5 seconds.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: writer
+spec:
+  containers:
+    - name: writer
+      image: busybox:1.36
+      command: ["sh", "-c", "while true; do date >> /data/log.txt; sleep 5; done"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: data-pvc

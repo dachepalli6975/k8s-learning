@@ -1,0 +1,13 @@
+# A Pod: the smallest thing Kubernetes runs. One or more containers sharing a network and storage.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-pod
+  labels:
+    app: hello
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80

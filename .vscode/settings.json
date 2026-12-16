@@ -1,0 +1,8 @@
+{
+  "yaml.schemas": {
+    "kubernetes": "0*/**/*.yaml"
+  },
+  "files.associations": {
+    "*.tf": "terraform"
+  }
+}

@@ -1,0 +1,26 @@
+# Terraform: provider downloads, state (contains resource details), and your personal variables (your IP)
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+terraform.tfvars
+*.tfvars
+crash.log
+
+# Keys and secrets: never commit these
+*.pem
+*.key
+k8s-lab
+id_*
+.env
+*secret*.txt
+
+# Helm chart generated in lab 5 (recreate with `helm create`)
+05-toolchain/mychart/
+
+# OS / editor clutter
+Thumbs.db
+.DS_Store
+
+# Personal Claude notes (status, account details)
+CLAUDE.local.md

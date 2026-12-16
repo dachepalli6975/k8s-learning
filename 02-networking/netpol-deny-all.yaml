@@ -1,0 +1,10 @@
+# Default deny: blocks ALL incoming traffic to every pod in the namespace.
+# (podSelector {} = all pods; listing Ingress with no rules = allow nothing)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
